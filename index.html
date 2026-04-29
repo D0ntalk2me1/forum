@@ -175,13 +175,13 @@
         </div>
 
         <header>
-            <h1>🌐 Cisco Packet Tracer Setup Forum</h1>
+            <h1>Cisco Packet Tracer Setup Forum</h1>
             <p>Complete Guide to Configuring Routers, Switches, VLANs, Routing & DHCP</p>
         </header>
 
         <!-- Post 1: Introduction -->
         <div class="post">
-            <h2>📌 Welcome to the Cisco Packet Tracer Setup Guide</h2>
+            <h2>Welcome to the Cisco Packet Tracer Setup Guide</h2>
             <p>This forum post provides a step-by-step guide to setting up a complete network topology in Cisco Packet Tracer. You'll learn how to:</p>
             <ul style="margin-left: 20px; margin-top: 10px;">
                 <li>Configure router and switch hostnames</li>
@@ -195,7 +195,7 @@
 
         <!-- Post 2: Basic Router Configuration -->
         <div class="post">
-            <h2>🔧 Part 1: Basic Router Configuration</h2>
+            <h2>Part 1: Basic Router Configuration</h2>
             
             <h3>Step 1: Setting Hostname and Initial Setup</h3>
             <p>Start by entering global configuration mode and setting the hostname for the router:</p>
@@ -221,13 +221,13 @@ exit</pre>
             </div>
 
             <div class="note">
-                <strong>💡 Tip:</strong> The "no shut" command brings the interface up. Always use this after configuring an interface.
+                <strong>Tip:</strong> The "no shut" command brings the interface up. Always use this after configuring an interface.
             </div>
         </div>
 
         <!-- Post 3: Layer 3 Switch Configuration -->
         <div class="post">
-            <h2>⚙️ Part 2: Layer 3 Switch Configuration</h2>
+            <h2>Part 2: Layer 3 Switch Configuration</h2>
             
             <h3>Step 1: Enable IP Routing</h3>
             <p>Layer 3 switches need IP routing enabled to route between VLANs:</p>
@@ -254,7 +254,7 @@ exit</pre>
             </div>
 
             <div class="note">
-                <strong>⚠️ Important:</strong> "no switchport" converts the port to a Layer 3 routed port. This is essential for the switch to route traffic.
+                <strong>Important:</strong> "no switchport" converts the port to a Layer 3 routed port. This is essential for the switch to route traffic.
             </div>
 
             <h3>Step 3: Create VLAN 10</h3>
@@ -305,7 +305,7 @@ do show ip int br</pre>
 
         <!-- Post 4: RIP Configuration -->
         <div class="post">
-            <h2>🔀 Part 3: RIP (Routing Information Protocol) v2 Configuration</h2>
+            <h2>Part 3: RIP (Routing Information Protocol) v2 Configuration</h2>
             
             <h3>Router RIP Configuration</h3>
             <p>Configure RIP v2 on the router to advertise networks:</p>
@@ -337,7 +337,7 @@ exit</pre>
             </div>
 
             <div class="note">
-                <strong>📝 Note:</strong> "passive-interface vlan 10" prevents RIP advertisements on the VLAN 10 interface (where PCs are connected) since they're end devices, not routers.
+                <strong>Note:</strong> "passive-interface vlan 10" prevents RIP advertisements on the VLAN 10 interface (where PCs are connected) since they're end devices, not routers.
             </div>
 
             <h3>Understanding RIP Parameters</h3>
@@ -363,7 +363,7 @@ exit</pre>
 
         <!-- Post 5: Static Routing & Next Hop -->
         <div class="post">
-            <h2>🛣️ Part 4: Static Routing with Next Hop</h2>
+            <h2>Part 4: Static Routing with Next Hop</h2>
             
             <h3>Configure Default Route on Router</h3>
             <p>Set up a static default route pointing to the Layer 3 switch:</p>
@@ -376,7 +376,7 @@ exit</pre>
             </div>
 
             <div class="note">
-                <strong>📖 Explanation:</strong>
+                <strong>Explanation:</strong>
                 <ul style="margin-left: 20px; margin-top: 8px;">
                     <li><strong>0.0.0.0 0.0.0.0</strong> = Match all destinations</li>
                     <li><strong>192.168.1.2</strong> = Next hop IP (Layer 3 switch interface)</li>
@@ -404,7 +404,7 @@ exit</pre>
 
         <!-- Post 6: DHCP Configuration -->
         <div class="post">
-            <h2>📡 Part 5: DHCP Configuration</h2>
+            <h2>Part 5: DHCP Configuration</h2>
             
             <h3>Configure DHCP on Layer 3 Switch</h3>
             <p>Set up DHCP to automatically assign IP addresses to PCs:</p>
@@ -430,7 +430,7 @@ exit</pre>
             </div>
 
             <div class="note">
-                <strong>💡 Best Practice:</strong> Always exclude the gateway (router/switch) interface IP and any servers from the DHCP pool.
+                <strong>Best Practice:</strong> Always exclude the gateway (router/switch) interface IP and any servers from the DHCP pool.
             </div>
 
             <h3>Verify DHCP Configuration</h3>
@@ -446,7 +446,7 @@ show ip dhcp statistics</pre>
 
         <!-- Post 7: SSH Configuration -->
         <div class="post">
-            <h2>🔐 Part 6: SSH Configuration (Secure Access)</h2>
+            <h2>Part 6: SSH Configuration (Secure Access)</h2>
             
             <h3>Enable SSH on Router</h3>
             <p>Configure SSH for secure remote access:</p>
@@ -487,7 +487,7 @@ exit</pre>
             </div>
 
             <div class="note">
-                <strong>🔒 Security Reminder:</strong> Always change default passwords in production environments. The credentials shown above are for lab purposes only.
+                <strong>Security Reminder:</strong> Always change default passwords in production environments. The credentials shown above are for lab purposes only.
             </div>
 
             <h3>Connect via SSH</h3>
@@ -502,7 +502,7 @@ exit</pre>
 
         <!-- Post 8: Complete Network Summary -->
         <div class="post">
-            <h2>📊 Part 7: Complete Network Topology Summary</h2>
+            <h2>Part 7: Complete Network Topology Summary</h2>
             
             <h3>Network Architecture Overview</h3>
             <table class="comparison-table">
@@ -546,29 +546,29 @@ exit</pre>
             <h3>Routing Information</h3>
             <div class="step">
                 <div class="step-title">Routing Protocol: RIP v2</div>
-                <p>✓ Router advertises: 192.168.1.0/24, 192.168.0.0/24</p>
-                <p>✓ Switch advertises: 192.168.1.0/24, 192.168.10.0/24</p>
-                <p>✓ Switch has VLAN 10 as passive interface</p>
+                <p>Router advertises: 192.168.1.0/24, 192.168.0.0/24</p>
+                <p>Switch advertises: 192.168.1.0/24, 192.168.10.0/24</p>
+                <p>Switch has VLAN 10 as passive interface</p>
             </div>
 
             <div class="step">
                 <div class="step-title">Static Routes</div>
-                <p>✓ Router: 0.0.0.0/0 via 192.168.1.2</p>
-                <p>✓ Switch: 0.0.0.0/0 via 192.168.1.1</p>
+                <p>Router: 0.0.0.0/0 via 192.168.1.2</p>
+                <p>Switch: 0.0.0.0/0 via 192.168.1.1</p>
             </div>
 
             <div class="step">
                 <div class="step-title">DHCP Service</div>
-                <p>✓ Pool Name: lan1</p>
-                <p>✓ Range: 192.168.10.11 - 192.168.10.254</p>
-                <p>✓ Gateway: 192.168.10.1</p>
-                <p>✓ DNS: 8.8.8.8</p>
+                <p>Pool Name: lan1</p>
+                <p>Range: 192.168.10.11 - 192.168.10.254</p>
+                <p>Gateway: 192.168.10.1</p>
+                <p>DNS: 8.8.8.8</p>
             </div>
         </div>
 
         <!-- Post 9: Troubleshooting -->
         <div class="post">
-            <h2>🔧 Part 8: Troubleshooting Common Issues</h2>
+            <h2>Part 8: Troubleshooting Common Issues</h2>
             
             <h3>PCs Cannot Ping Each Other</h3>
             <div class="step">
@@ -606,10 +606,10 @@ exit</pre>
 
         <!-- Post 10: Final Testing -->
         <div class="post">
-            <h2>✅ Part 9: Final Network Testing Checklist</h2>
+            <h2>Part 9: Final Network Testing Checklist</h2>
             
             <div class="step">
-                <div class="step-title">✓ Interface Verification</div>
+                <div class="step-title">Interface Verification</div>
                 <p>All interfaces should be up and have correct IP addresses:</p>
                 <div class="command-block">
                     <pre>show ip int br</pre>
@@ -617,7 +617,7 @@ exit</pre>
             </div>
 
             <div class="step">
-                <div class="step-title">✓ VLAN Verification</div>
+                <div class="step-title">VLAN Verification</div>
                 <p>All VLANs should be configured and active:</p>
                 <div class="command-block">
                     <pre>show vlan br</pre>
@@ -625,7 +625,7 @@ exit</pre>
             </div>
 
             <div class="step">
-                <div class="step-title">✓ Routing Verification</div>
+                <div class="step-title">Routing Verification</div>
                 <p>Routes should be learned via RIP or configured as static:</p>
                 <div class="command-block">
                     <pre>show ip route</pre>
@@ -633,7 +633,7 @@ exit</pre>
             </div>
 
             <div class="step">
-                <div class="step-title">✓ DHCP Verification</div>
+                <div class="step-title">DHCP Verification</div>
                 <p>PCs should receive IP addresses dynamically:</p>
                 <div class="command-block">
                     <pre>show ip dhcp binding</pre>
@@ -641,7 +641,7 @@ exit</pre>
             </div>
 
             <div class="step">
-                <div class="step-title">✓ Connectivity Test</div>
+                <div class="step-title">Connectivity Test</div>
                 <p>Test ping between all devices:</p>
                 <div class="command-block">
                     <pre>ping 192.168.10.x (from router)
@@ -651,7 +651,7 @@ ping 192.168.1.2 (from router)</pre>
             </div>
 
             <div class="step">
-                <div class="step-title">✓ SSH Access Test</div>
+                <div class="step-title">SSH Access Test</div>
                 <p>Verify you can SSH into devices from any PC:</p>
                 <div class="command-block">
                     <pre>ssh -l admin 192.168.1.1
