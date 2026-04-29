@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cisco Packet Tracer Setup Forum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .post {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .post h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .post h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .command-block {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .command-block pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #333;
+        }
+
+        .command-label {
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .step {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .step-title {
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #856404;
+        }
+
+        .note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 15px 0;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .breadcrumb {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+
+        .breadcrumb a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="#home">Home</a> > Cisco Packet Tracer Setup Guide
+        </div>
+
+        <header>
+            <h1>🌐 Cisco Packet Tracer Setup Forum</h1>
+            <p>Complete Guide to Configuring Routers, Switches, VLANs, Routing & DHCP</p>
+        </header>
+
+        <!-- Post 1: Introduction -->
+        <div class="post">
+            <h2>📌 Welcome to the Cisco Packet Tracer Setup Guide</h2>
+            <p>This forum post provides a step-by-step guide to setting up a complete network topology in Cisco Packet Tracer. You'll learn how to:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Configure router and switch hostnames</li>
+                <li>Set up Layer 3 switches with VLANs</li>
+                <li>Configure routing protocols (RIP v2)</li>
+                <li>Implement static routing with next hop</li>
+                <li>Configure DHCP</li>
+                <li>Enable SSH access</li>
+            </ul>
+        </div>
+
+        <!-- Post 2: Basic Router Configuration -->
+        <div class="post">
+            <h2>🔧 Part 1: Basic Router Configuration</h2>
+            
+            <h3>Step 1: Setting Hostname and Initial Setup</h3>
+            <p>Start by entering global configuration mode and setting the hostname for the router:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Router Configuration</div>
+                <pre>enable
+conf t
+hostname MyRouter
+exit</pre>
+            </div>
+
+            <h3>Step 2: Configure the Routed Interface (G0/1)</h3>
+            <p>Set up the Gigabit Ethernet interface with an IP address and enable it:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Router Interface Configuration</div>
+                <pre>conf t
+int g0/1
+ip addr 192.168.1.1 255.255.255.0
+no shut
+exit</pre>
+            </div>
+
+            <div class="note">
+                <strong>💡 Tip:</strong> The "no shut" command brings the interface up. Always use this after configuring an interface.
+            </div>
+        </div>
+
+        <!-- Post 3: Layer 3 Switch Configuration -->
+        <div class="post">
+            <h2>⚙️ Part 2: Layer 3 Switch Configuration</h2>
+            
+            <h3>Step 1: Enable IP Routing</h3>
+            <p>Layer 3 switches need IP routing enabled to route between VLANs:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Switch Configuration</div>
+                <pre>enable
+conf t
+ip routing
+exit</pre>
+            </div>
+
+            <h3>Step 2: Configure the Routed Interface (G0/1)</h3>
+            <p>Set up the uplink interface as a routed port (not a switched port):</p>
+            
+            <div class="command-block">
+                <div class="command-label">Switch Interface Configuration</div>
+                <pre>conf t
+int g0/1
+no switchport
+ip addr 192.168.1.2 255.255.255.0
+no shut
+exit</pre>
+            </div>
+
+            <div class="note">
+                <strong>⚠️ Important:</strong> "no switchport" converts the port to a Layer 3 routed port. This is essential for the switch to route traffic.
+            </div>
+
+            <h3>Step 3: Create VLAN 10</h3>
+            <p>Create a VLAN for your first subnet:</p>
+            
+            <div class="command-block">
+                <div class="command-label">VLAN Configuration</div>
+                <pre>conf t
+vlan 10
+name myvlan10
+exit</pre>
+            </div>
+
+            <h3>Step 4: Assign Ports to VLAN 10</h3>
+            <p>Configure access ports to assign PCs to VLAN 10:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Port Configuration</div>
+                <pre>conf t
+interface range fastethernet 0/1 - 5
+switchport mode access
+switchport access vlan 10
+exit</pre>
+            </div>
+
+            <h3>Step 5: Configure VLAN 10 Interface</h3>
+            <p>Assign an IP address to the VLAN 10 interface (SVI - Switch Virtual Interface):</p>
+            
+            <div class="command-block">
+                <div class="command-label">VLAN Interface Configuration</div>
+                <pre>conf t
+int vlan 10
+ip addr 192.168.10.1 255.255.255.0
+no shut
+exit</pre>
+            </div>
+
+            <h3>Step 6: Verify Configuration</h3>
+            <p>Check the interfaces and VLAN configuration:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Verification Commands</div>
+                <pre>show vlan br
+show ip int br
+do show ip int br</pre>
+            </div>
+        </div>
+
+        <!-- Post 4: RIP Configuration -->
+        <div class="post">
+            <h2>🔀 Part 3: RIP (Routing Information Protocol) v2 Configuration</h2>
+            
+            <h3>Router RIP Configuration</h3>
+            <p>Configure RIP v2 on the router to advertise networks:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Router RIP Setup</div>
+                <pre>conf t
+router rip
+version 2
+network 192.168.1.0
+network 192.168.0.0
+exit
+exit</pre>
+            </div>
+
+            <h3>Switch RIP Configuration</h3>
+            <p>Enable RIP v2 on the Layer 3 switch and set passive interface:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Switch RIP Setup</div>
+                <pre>conf t
+router rip
+version 2
+network 192.168.1.0
+network 192.168.10.0
+passive-interface vlan 10
+exit
+exit</pre>
+            </div>
+
+            <div class="note">
+                <strong>📝 Note:</strong> "passive-interface vlan 10" prevents RIP advertisements on the VLAN 10 interface (where PCs are connected) since they're end devices, not routers.
+            </div>
+
+            <h3>Understanding RIP Parameters</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Parameter</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><strong>version 2</strong></td>
+                    <td>Uses RIP v2 protocol (more efficient than v1)</td>
+                </tr>
+                <tr>
+                    <td><strong>network</strong></td>
+                    <td>Specifies which networks to advertise</td>
+                </tr>
+                <tr>
+                    <td><strong>passive-interface</strong></td>
+                    <td>Advertises network but doesn't listen for RIP updates</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Post 5: Static Routing & Next Hop -->
+        <div class="post">
+            <h2>🛣️ Part 4: Static Routing with Next Hop</h2>
+            
+            <h3>Configure Default Route on Router</h3>
+            <p>Set up a static default route pointing to the Layer 3 switch:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Router Static Route</div>
+                <pre>conf t
+ip route 0.0.0.0 0.0.0.0 192.168.1.2
+exit</pre>
+            </div>
+
+            <div class="note">
+                <strong>📖 Explanation:</strong>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li><strong>0.0.0.0 0.0.0.0</strong> = Match all destinations</li>
+                    <li><strong>192.168.1.2</strong> = Next hop IP (Layer 3 switch interface)</li>
+                </ul>
+            </div>
+
+            <h3>Configure Default Route on Switch</h3>
+            <p>Set up a static default route pointing to the router:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Switch Static Route</div>
+                <pre>conf t
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+exit</pre>
+            </div>
+
+            <h3>Verify Static Routes</h3>
+            <p>Check the routing table to confirm static routes are configured:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Verification</div>
+                <pre>show ip route</pre>
+            </div>
+        </div>
+
+        <!-- Post 6: DHCP Configuration -->
+        <div class="post">
+            <h2>📡 Part 5: DHCP Configuration</h2>
+            
+            <h3>Configure DHCP on Layer 3 Switch</h3>
+            <p>Set up DHCP to automatically assign IP addresses to PCs:</p>
+            
+            <div class="command-block">
+                <div class="command-label">DHCP Pool Configuration</div>
+                <pre>conf t
+ip dhcp pool lan1
+network 192.168.10.0 255.255.255.0
+default-router 192.168.10.1
+dns-server 8.8.8.8
+exit</pre>
+            </div>
+
+            <h3>Exclude Addresses from DHCP Pool</h3>
+            <p>Reserve specific IP addresses that won't be assigned by DHCP:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Exclude IP Addresses</div>
+                <pre>conf t
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+exit</pre>
+            </div>
+
+            <div class="note">
+                <strong>💡 Best Practice:</strong> Always exclude the gateway (router/switch) interface IP and any servers from the DHCP pool.
+            </div>
+
+            <h3>Verify DHCP Configuration</h3>
+            <p>Check DHCP pools and leases:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Verification Commands</div>
+                <pre>show ip dhcp pool
+show ip dhcp binding
+show ip dhcp statistics</pre>
+            </div>
+        </div>
+
+        <!-- Post 7: SSH Configuration -->
+        <div class="post">
+            <h2>🔐 Part 6: SSH Configuration (Secure Access)</h2>
+            
+            <h3>Enable SSH on Router</h3>
+            <p>Configure SSH for secure remote access:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Router SSH Setup</div>
+                <pre>conf t
+hostname MyRouter
+ip domain-name example.com
+crypto key generate rsa
+1024
+username admin password cisco123
+enable password cisco123
+line vty 0 4
+login local
+transport input ssh
+exit
+exit</pre>
+            </div>
+
+            <h3>Enable SSH on Layer 3 Switch</h3>
+            <p>Configure SSH access to the switch:</p>
+            
+            <div class="command-block">
+                <div class="command-label">Switch SSH Setup</div>
+                <pre>conf t
+hostname MySwitch
+ip domain-name example.com
+crypto key generate rsa
+1024
+username admin password cisco123
+enable password cisco123
+line vty 0 4
+login local
+transport input ssh
+exit
+exit</pre>
+            </div>
+
+            <div class="note">
+                <strong>🔒 Security Reminder:</strong> Always change default passwords in production environments. The credentials shown above are for lab purposes only.
+            </div>
+
+            <h3>Connect via SSH</h3>
+            <p>From a device in the network, connect using SSH:</p>
+            
+            <div class="command-block">
+                <div class="command-label">SSH Connection Command</div>
+                <pre>ssh -l admin 192.168.1.1
+(Enter password: cisco123)</pre>
+            </div>
+        </div>
+
+        <!-- Post 8: Complete Network Summary -->
+        <div class="post">
+            <h2>📊 Part 7: Complete Network Topology Summary</h2>
+            
+            <h3>Network Architecture Overview</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Device</th>
+                    <th>Hostname</th>
+                    <th>Interface</th>
+                    <th>IP Address</th>
+                    <th>Function</th>
+                </tr>
+                <tr>
+                    <td>Router</td>
+                    <td>MyRouter</td>
+                    <td>G0/1</td>
+                    <td>192.168.1.1</td>
+                    <td>Gateway/Routing</td>
+                </tr>
+                <tr>
+                    <td>Layer 3 Switch</td>
+                    <td>MySwitch</td>
+                    <td>G0/1</td>
+                    <td>192.168.1.2</td>
+                    <td>Routing & DHCP</td>
+                </tr>
+                <tr>
+                    <td>Layer 3 Switch</td>
+                    <td>MySwitch</td>
+                    <td>VLAN 10</td>
+                    <td>192.168.10.1</td>
+                    <td>VLAN Gateway</td>
+                </tr>
+                <tr>
+                    <td>PC 1-5</td>
+                    <td>-</td>
+                    <td>Fa0/1-5</td>
+                    <td>192.168.10.x (DHCP)</td>
+                    <td>End Devices</td>
+                </tr>
+            </table>
+
+            <h3>Routing Information</h3>
+            <div class="step">
+                <div class="step-title">Routing Protocol: RIP v2</div>
+                <p>✓ Router advertises: 192.168.1.0/24, 192.168.0.0/24</p>
+                <p>✓ Switch advertises: 192.168.1.0/24, 192.168.10.0/24</p>
+                <p>✓ Switch has VLAN 10 as passive interface</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">Static Routes</div>
+                <p>✓ Router: 0.0.0.0/0 via 192.168.1.2</p>
+                <p>✓ Switch: 0.0.0.0/0 via 192.168.1.1</p>
+            </div>
+
+            <div class="step">
+                <div class="step-title">DHCP Service</div>
+                <p>✓ Pool Name: lan1</p>
+                <p>✓ Range: 192.168.10.11 - 192.168.10.254</p>
+                <p>✓ Gateway: 192.168.10.1</p>
+                <p>✓ DNS: 8.8.8.8</p>
+            </div>
+        </div>
+
+        <!-- Post 9: Troubleshooting -->
+        <div class="post">
+            <h2>🔧 Part 8: Troubleshooting Common Issues</h2>
+            
+            <h3>PCs Cannot Ping Each Other</h3>
+            <div class="step">
+                <div class="step-title">Solution Steps:</div>
+                <ol style="margin-left: 20px;">
+                    <li>Verify VLAN assignment: <code>show vlan</code></li>
+                    <li>Check interface status: <code>show ip int br</code></li>
+                    <li>Verify DHCP pool: <code>show ip dhcp binding</code></li>
+                    <li>Confirm routing protocols are running: <code>show ip route</code></li>
+                </ol>
+            </div>
+
+            <h3>Cannot Reach Router from Switch</h3>
+            <div class="step">
+                <div class="step-title">Solution Steps:</div>
+                <ol style="margin-left: 20px;">
+                    <li>Check if G0/1 is up: <code>show ip int g0/1</code></li>
+                    <li>Verify IP addresses match the network: <code>show ip int br</code></li>
+                    <li>Test connectivity: <code>ping 192.168.1.2</code></li>
+                    <li>Check RIP advertisements: <code>show ip rip database</code></li>
+                </ol>
+            </div>
+
+            <h3>SSH Not Working</h3>
+            <div class="step">
+                <div class="step-title">Solution Steps:</div>
+                <ol style="margin-left: 20px;">
+                    <li>Verify crypto keys exist: <code>show crypto key mypubkey rsa</code></li>
+                    <li>Check VTY line configuration: <code>show line vty 0</code></li>
+                    <li>Ensure domain name is configured: <code>show ip domain-name</code></li>
+                    <li>Verify username and password: <code>show running-config | include username</code></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Post 10: Final Testing -->
+        <div class="post">
+            <h2>✅ Part 9: Final Network Testing Checklist</h2>
+            
+            <div class="step">
+                <div class="step-title">✓ Interface Verification</div>
+                <p>All interfaces should be up and have correct IP addresses:</p>
+                <div class="command-block">
+                    <pre>show ip int br</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">✓ VLAN Verification</div>
+                <p>All VLANs should be configured and active:</p>
+                <div class="command-block">
+                    <pre>show vlan br</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">✓ Routing Verification</div>
+                <p>Routes should be learned via RIP or configured as static:</p>
+                <div class="command-block">
+                    <pre>show ip route</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">✓ DHCP Verification</div>
+                <p>PCs should receive IP addresses dynamically:</p>
+                <div class="command-block">
+                    <pre>show ip dhcp binding</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">✓ Connectivity Test</div>
+                <p>Test ping between all devices:</p>
+                <div class="command-block">
+                    <pre>ping 192.168.10.x (from router)
+ping 192.168.1.1 (from switch)
+ping 192.168.1.2 (from router)</pre>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-title">✓ SSH Access Test</div>
+                <p>Verify you can SSH into devices from any PC:</p>
+                <div class="command-block">
+                    <pre>ssh -l admin 192.168.1.1
+ssh -l admin 192.168.1.2</pre>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Cisco Packet Tracer Setup Forum | All Rights Reserved</p>
+            <p>For more information, visit Cisco Learning Network</p>
+        </footer>
+    </div>
+</body>
+</html>
